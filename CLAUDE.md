@@ -294,7 +294,8 @@ regression test in `pty/substrate.rs` is part of the test suite.
 ## Tech Stack
 
 - **Core:** Tauri v2 (Rust 2021 edition, rust-version 1.77+)
-- **UI:** Vue 3.5 + TypeScript 5.6 + Vite 6 + UnoCSS 0.65 (attributify)
+- **UI:** Vue 3.5 + TypeScript 7 (typescript-native-bridge) + Vite 6 +
+  UnoCSS 0.65 (attributify)
 - **State:** module-singleton composables — `useRoster`, `usePlanning`,
   `useIdleWarning`, `useShell` — plain Vue refs scoped at module level,
   no Pinia. `parking_lot::RwLock` handles the Rust side.
