@@ -37,7 +37,7 @@
         "vue": "^3.5.47"
     },
     "devDependencies": {
-        "@tauri-apps/cli": "^2.13.0",
+        "@tauri-apps/cli": "^2.13.1",
         "@types/markdown-it": "^14.2.0",
         "@unocss/preset-attributify": "^66.14.0",
         "@unocss/preset-icons": "^66.14.0",
