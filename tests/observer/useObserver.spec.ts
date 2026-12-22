@@ -231,7 +231,7 @@ describe('useObserver — the Semaphore', () => {
     it('a board missing its figure or its lists is dropped, not drawn', () => {
         const obs = useObserver();
         obs._injectSignalForTests({scientistId: 's1', board: {v: 1, seq: 1, at: 1000} as never});
-        obs._injectSignalForTests({scientistId: 's2', board: board({minions: undefined as never})});
+        obs._injectSignalForTests({scientistId: 's2', board: board({minions: undefined})});
         expect(obs.activities.value.has('s1')).toBe(false);
         expect(obs.activities.value.has('s2')).toBe(false);
         expect(obs.errands.value.size).toBe(0);
