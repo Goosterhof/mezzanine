@@ -117,10 +117,7 @@ ordinary colleague restarts do not produce extra archives.
   subscription. Closing the window explicitly kills the live terminals.
 - Mission Control prepares a draft for either existing colleague; Drydock
   prepares dependency work for the Mad Scientist. The investor sends it from
-  the shared composer. The separate Claude Town-Crier
-  patrol and its controls are retired from the live app; Town-Crier
-  remains an independent laboratory service, not our private mailbox.
-  The retired frontend crier slice and its tests have been removed.
+  the shared composer.
 - Both CLIs run at the configured laboratory root through the existing
   Windows→WSL bridge. Claude honors the existing binary override; Codex
   resolves `codex` in the same login-shell PATH and uses `--no-alt-screen`.
@@ -341,7 +338,7 @@ mezzanine/
 │   │   ├── lib.rs ............ Builder, plugin registration, command list
 │   │   ├── main.rs ........... Trivial entry — calls lib::run()
 │   │   ├── error.rs .......... MezzanineError + Serialize-for-Tauri-bridge
-│   │   ├── state.rs .......... AppState — RosterManager + lab_root + distro + claude_binary + mezzanine_home + ChronicleWriter + crier_token + crier_scientist_id (#00060)
+│   │   ├── state.rs .......... AppState — RosterManager + lab_root + distro + claude_binary + mezzanine_home + ChronicleWriter
 │   │   ├── semaphore/
 │   │   │   └── mod.rs ........ The Semaphore's balcony end (v0.3.4): polls the lab mod's board per scientist, emits `scientist-signal`
 │   │   ├── host_paths.rs ..... WSL2-side POSIX `lab_root` ↔ Windows host path resolvers: `\\wsl$\` UNC for `std::fs` reads, POSIX strings for `wsl.exe -- bash -lc "cd …"` working dirs (Phase 2D runtime sweep)
@@ -349,7 +346,7 @@ mezzanine/
 │   │   │   └── mod.rs ........ WizardState serde struct + read/write of `wizard-state.json`
 │   │   ├── pty/
 │   │   │   ├── mod.rs ........ Substrate-only module (bench-era pty layer retired)
-│   │   │   └── substrate.rs .. CommandBuilder for wsl.exe (Windows) / bash (Unix); SessionSpec::for_target + for_crier (#00060) + env injection (export K=V before exec)
+│   │   │   └── substrate.rs .. CommandBuilder for wsl.exe (Windows) / bash (Unix); SessionSpec::for_target + for_colleague + env injection (export K=V before exec)
 │   │   ├── roster/             The Mezzanine's dispatched-scientist lifecycle
 │   │   │   ├── mod.rs ........ Module root, re-exports
 │   │   │   ├── scientist.rs .. Scientist struct + ScientistId (uuid v4) + MissionState
@@ -384,8 +381,6 @@ mezzanine/
 │   │   │   ├── git_state.rs .. Lab branch/status/submodule reader via run_in_lab
 │   │   │   ├── health_check.rs Concurrent /up HTTPS pings via tauri-plugin-http
 │   │   │   └── aggregator.rs . Git + health → DashboardState (typed serde shape)
-│   │   ├── crier/                 The Crier's Watch (#00060) — relay watch-post backend
-│   │   │   └── mod.rs ........ Token-file reader (~/.config/zmuuzn/town-crier-token) + CrierWatchState / CrierQueueEntry / CrierStatus serde shapes
 │   │   └── commands/
 │   │       ├── mod.rs ........ Command surface registry
 │   │       ├── roster.rs ..... dispatch / recall / list / list_recalled / write / resize / transition
@@ -395,7 +390,6 @@ mezzanine/
 │   │       ├── wizard.rs ..... First-run wizard IPC (read_state / read_detected / complete) — Phase 2C
 │   │       ├── github.rs ..... `gh` enumeration + review actions (Drydock)
 │   │       ├── artifacts.rs .. The three enrichment readers (Drydock)
-│   │       ├── crier.rs ...... dispatch_crier / recall_crier / read_crier_watch_state — The Crier's Watch (#00060)
 │   │       └── holotable.rs .. read_holotable_state — Arc 1 (#00051)
 │   ├── Cargo.toml ............ name = "mezzanine"; tauri 2 + portable-pty 0.8 + uuid v4
 │   ├── tauri.conf.json ....... productName "The Mezzanine"; identifier nl.zmuuzn.mezzanine
@@ -584,7 +578,7 @@ cargo tauri build   # Tauri production build (Windows target)
 
 ## Cross-References
 
-- Latest delivered arc log: `documents/experiment-logs/00060-the-criers-watch.md` (The Crier's Watch — the patrol never sleeps; DELIVERED 2026-06-22, static-green; runtime witness carried)
+- Latest delivered arc log: `documents/experiment-logs/00060-the-criers-watch.md` (The Crier's Watch — the patrol never sleeps; DELIVERED 2026-06-22, static-green; runtime witness carried) Removed since: town-crier was shut down on 2026-12-29 (TL-0262).
 - Previous arc log: `documents/experiment-logs/00059-the-field-journal.md` (The Field Journal — the floor becomes a page; DELIVERED 2026-06-13, investor accepted the harness witness)
 - Previous arc log: `documents/experiment-logs/00057-the-overlook.md` (The Overlook — two-storey frame, DELIVERED 2026-06-12)
 - Genesis log: `documents/experiment-logs/00049-the-mezzanine.md`

@@ -246,10 +246,7 @@ fn inner_shell_command(spec: &SessionSpec) -> String {
     );
     // Custom env vars join the canonical alt-screen export — each as its
     // own `export 'K'='V' &&` fragment, in order, all set before the
-    // subprocess starts. The crier (`for_crier`) is the only populator;
-    // `for_target` leaves `env` empty, so this loop is a no-op for ordinary
-    // scientist dispatches and their inner command is byte-identical to
-    // before this field existed.
+    // subprocess starts. `for_target` leaves `env` empty.
     for (key, value) in &spec.env {
         cmd.push_str(" && export ");
         cmd.push_str(&shell_quote(key));
@@ -457,8 +454,7 @@ mod tests {
 
     #[test]
     fn for_target_carries_no_env() {
-        // Regular scientist dispatches inject no extra env — the field is
-        // empty for everything but the crier (acceptance criterion 4).
+        // Regular scientist dispatches inject no extra env.
         use crate::roster::target::Target;
         let spec = SessionSpec::for_target(
             Path::new("/home/scientist/code/zmuuzn"),
@@ -518,7 +514,6 @@ mod tests {
         );
     }
 
-    // ---- The crier spec (1B) ----------------------------------------------
     #[test]
     fn colleague_launches_use_fixed_identities_and_one_shared_absolute_mailbox() {
         let id = "85a7ed21-46d8-4c75-a4f7-cd2e13f3139d";
@@ -561,10 +556,6 @@ mod tests {
         assert!(codex.args.contains(&"--no-alt-screen".into()));
         assert!(!codex.args.iter().any(|arg| arg.contains("bypass")));
         assert!(inner_shell_command(&codex).contains("lab'\\''s scientist"));
-        assert!(!claude
-            .args
-            .iter()
-            .any(|arg| arg.contains("town-crier-relay")));
     }
 
     #[test]

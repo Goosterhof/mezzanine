@@ -40,7 +40,7 @@ describe('the two colleagues', () => {
         await colleagues.open('heretic');
         expect(useRoster().scientists.value.map((s) => s.colleague)).toStrictEqual(['mad-scientist', 'heretic']);
         expect(useRoster().selected.value).toBe('heretic');
-        expect(ipc.mock.calls.some(([name]) => name === 'dispatch_scientist' || name === 'dispatch_crier')).toBe(false);
+        expect(ipc.mock.calls.some(([name]) => name === 'dispatch_scientist')).toBe(false);
     });
     it('keeps the Heretic usable if the Mad Scientist cannot launch and supports retry', async () => {
         ipc.mockRejectedValueOnce(new Error('Claude missing'));
